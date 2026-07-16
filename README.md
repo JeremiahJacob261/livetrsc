@@ -1,4 +1,4 @@
-# Sọ̀rọ̀ Live
+# The TRanslateProject
 
 A production-ready static React client for live English ↔ Yorùbá speech transcription and translation. The browser captures microphone audio with an AudioWorklet, converts it to 16 kHz mono PCM, and streams binary frames directly to a separately deployed WebSocket backend.
 

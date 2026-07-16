@@ -1,6 +1,6 @@
 # Model licenses
 
-The Sọ̀rọ̀ Live application code and the model weights are separate works. Review the upstream license text and model card before every deployment.
+The The TRanslateProject application code and the model weights are separate works. Review the upstream license text and model card before every deployment.
 
 | Component | Upstream model | License | Operational consequence |
 |---|---|---|---|

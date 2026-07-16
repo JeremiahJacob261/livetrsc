@@ -98,7 +98,7 @@ def create_app(runtime: RuntimeState, settings: Settings) -> FastAPI:
         runtime.inference.close()
 
     api = FastAPI(
-        title="Sọ̀rọ̀ Live Backend",
+        title="The TRanslateProject Backend",
         version=__version__,
         docs_url="/docs" if settings.APP_ENV != "production" else None,
         redoc_url=None,

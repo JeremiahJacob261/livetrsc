@@ -86,7 +86,7 @@ async def run(args: argparse.Namespace) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Stream a WAV file to Sọ̀rọ̀ Live")
+    parser = argparse.ArgumentParser(description="Stream a WAV file to The TRanslateProject")
     parser.add_argument("wav", type=Path)
     parser.add_argument("--url", required=True, help="wss://.../v1/stream")
     parser.add_argument("--source-lang", choices=("en", "yo"), default="en")

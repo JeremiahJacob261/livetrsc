@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  productName: 'Sọ̀rọ̀ Live',
+  productName: 'The TRanslateProject',
   subtitle: 'Live English ↔ Yorùbá transcription',
   backendUrl: import.meta.env.VITE_MODAL_API_URL ?? import.meta.env.VITE_MODAL_WS_URL ?? '',
   useMockBackend: import.meta.env.VITE_USE_MOCK_BACKEND === 'true',

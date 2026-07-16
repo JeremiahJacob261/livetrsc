@@ -186,7 +186,7 @@ async def run(args: argparse.Namespace) -> None:
     args.json_output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     aggregate = report["aggregate"]
     lines = [
-        "# Sọ̀rọ̀ Live benchmark",
+        "# The TRanslateProject benchmark",
         "",
         "> These are measured results from this run, not model guarantees.",
         "",
@@ -206,7 +206,7 @@ async def run(args: argparse.Namespace) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Benchmark a deployed Sọ̀rọ̀ Live endpoint")
+    parser = argparse.ArgumentParser(description="Benchmark a deployed The TRanslateProject endpoint")
     parser.add_argument("--url", required=True)
     parser.add_argument("--english", type=Path)
     parser.add_argument("--yoruba", type=Path)

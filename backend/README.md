@@ -1,4 +1,4 @@
-# Sọ̀rọ̀ Live backend
+# The TRanslateProject backend
 
 Independent FastAPI/Modal backend for progressive English ↔ Yorùbá speech transcription and translation. One warm H100 container co-locates Parakeet, buffered SBPN Base, and AfriNLLB CTranslate2 FP16. The service accepts 16 kHz mono PCM16 binary WebSocket frames at `/v1/stream`; no hosted speech API is used.
 
