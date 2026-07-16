@@ -24,8 +24,7 @@ model_volume = modal.Volume.from_name(MODEL_VOLUME_NAME, create_if_missing=True)
 
 CUDA_IMAGE = "nvidia/cuda:12.8.1-devel-ubuntu22.04"
 
-_secret_name = os.getenv("MODAL_SECRET_NAME")
-SERVICE_SECRETS = [modal.Secret.from_name(_secret_name)] if _secret_name else []
+SERVICE_SECRETS = [modal.Secret.from_name("soro-live-secrets")]
 
 bootstrap_image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -43,6 +42,7 @@ gpu_image = (
     modal.Image.from_registry(CUDA_IMAGE, add_python="3.11")
     .entrypoint([])
     .apt_install(
+        "git",
         "ffmpeg",
         "libsndfile1",
         "libsox-fmt-all",
@@ -50,7 +50,6 @@ gpu_image = (
         "build-essential",
     )
     .uv_sync(".", extras=["gpu"], frozen=True, uv_version="0.8.3")
-    .add_local_dir(Path(__file__).resolve().parent, remote_path="/root/soro_backend")
     .env(
         {
             "PYTHONPATH": "/root",
@@ -62,6 +61,7 @@ gpu_image = (
             "AUTH_MODE": "token",
         }
     )
+    .add_local_dir(Path(__file__).resolve().parent, remote_path="/root/soro_backend")
 )
 
 

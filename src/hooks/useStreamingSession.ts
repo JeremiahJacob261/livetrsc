@@ -189,7 +189,7 @@ export function useStreamingSession({
 
       const transport: StreamingTransport = APP_CONFIG.useMockBackend
         ? new MockTransport()
-        : new WebSocketTransport(APP_CONFIG.websocketUrl)
+        : new WebSocketTransport(APP_CONFIG.backendUrl)
       transportRef.current = transport
 
       transport.connect(startMessage, {
@@ -258,13 +258,13 @@ export function useStreamingSession({
     dispatch({ type: 'clear' })
     setSessionStatus('requesting-permission')
 
-    if (!APP_CONFIG.useMockBackend && !APP_CONFIG.websocketUrl) {
+    if (!APP_CONFIG.useMockBackend && !APP_CONFIG.backendUrl) {
       setConnectionStatus('error')
       setSessionStatus('backend-error')
       setError({
         kind: 'websocket-failed',
-        message: 'No WebSocket endpoint is configured.',
-        action: 'Set VITE_MODAL_WS_URL and restart the application.',
+        message: 'No Modal backend endpoint is configured.',
+        action: 'Set VITE_MODAL_API_URL and restart the application.',
       })
       return
     }
@@ -292,6 +292,7 @@ export function useStreamingSession({
     reconnectAttemptsRef.current = 0
     startMessageRef.current = {
       type: 'start',
+      protocol_version: 1,
       session_id: createSessionId(),
       source_lang: sourceLanguage,
       target_lang: targetLanguage,

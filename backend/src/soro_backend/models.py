@@ -86,7 +86,18 @@ class RealModelSet:
             raise RuntimeError("CUDA is required for the production model set")
         torch.cuda.reset_peak_memory_stats()
         self._parakeet = ASRModel.restore_from(str(parakeet_path), map_location="cuda")
-        self._sbpn = ASRModel.restore_from(str(sbpn_path), map_location="cuda")
+        sbpn_config = ASRModel.restore_from(str(sbpn_path), return_config=True)
+        if getattr(getattr(sbpn_config, "loss", None), "loss_name", None) == "graph_rnnt":
+            # The checkpoint's graph_rnnt loss is a training concern and requires k2.
+            # Streaming inference uses the CTC decoder below, so instantiate with the
+            # built-in PyTorch RNNT loss instead of carrying k2 in the runtime image.
+            from omegaconf import open_dict
+
+            with open_dict(sbpn_config.loss):
+                sbpn_config.loss.loss_name = "pytorch"
+        self._sbpn = ASRModel.restore_from(
+            str(sbpn_path), override_config_path=sbpn_config, map_location="cuda"
+        )
         self._parakeet.eval().cuda()
         self._sbpn.eval().cuda()
         self._configure_parakeet_streaming()

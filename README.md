@@ -35,14 +35,14 @@ Restart the Vite development server after changing environment variables.
 
 ## Connect to Modal
 
-Disable mock mode and configure the public secure WebSocket endpoint:
+Disable mock mode and configure the public HTTPS backend origin:
 
 ```dotenv
 VITE_USE_MOCK_BACKEND=false
-VITE_MODAL_WS_URL=wss://example-modal-endpoint.modal.run/ws
+VITE_MODAL_API_URL=https://example-modal-endpoint.modal.run
 ```
 
-The value is included in the static browser bundle and must not contain credentials. The Modal backend must allow connections from the frontend's Vercel origin. See [the backend protocol](docs/backend-protocol.md) for exact messages and reconnect behavior.
+The client creates a UUID, requests a short-lived session token from `/v1/sessions`, and opens the returned `/v1/stream` URL. Tokens remain in memory and are never included in the static bundle or browser storage. The legacy `VITE_MODAL_WS_URL` variable is still accepted and normalized to the backend origin. The Modal backend must allow requests and WebSocket connections from the frontend's exact Vercel origin. See [the backend protocol](docs/backend-protocol.md) for exact messages and reconnect behavior.
 
 ## Quality checks and production build
 
@@ -58,7 +58,7 @@ The production output is written to `dist/` and contains no server-side applicat
 
 1. Push this project to a Git provider and import it into Vercel.
 2. Vercel will detect Vite. The included `vercel.json` sets `npm run build` and the `dist` output directory.
-3. In **Project Settings → Environment Variables**, set `VITE_USE_MOCK_BACKEND=false` and set `VITE_MODAL_WS_URL` to the Modal `wss://` endpoint.
+3. In **Project Settings → Environment Variables**, set `VITE_USE_MOCK_BACKEND=false` and set `VITE_MODAL_API_URL` to the Modal `https://` origin.
 4. Apply the variables to Production and Preview as appropriate, then deploy.
 5. Add the resulting Vercel origins to the backend's WebSocket origin allowlist.
 

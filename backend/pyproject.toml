@@ -30,7 +30,11 @@ dependencies = [
 gpu = [
   "ctranslate2==4.6.0",
   "huggingface-hub==0.34.4",
-  "nemo-toolkit[asr]==2.7.3",
+  # NOTE: PyPI has no release with att_chunk_context_size (needed by
+  # nvidia/parakeet-unified-en-0.6b's "unified" encoder). Pinned to a
+  # specific main-branch commit until NVIDIA cuts a release with it.
+  # Re-check periodically: https://pypi.org/project/nemo-toolkit/
+  "nemo-toolkit[asr] @ git+https://github.com/NVIDIA-NeMo/NeMo.git@8c22fdeb4b9f77fc67495069f36d68833a3c861e",
   "sentencepiece==0.2.1",
   "torch==2.8.0",
 ]
@@ -40,9 +44,14 @@ dev = [
   "pytest-asyncio==1.1.0",
   "ruff==0.12.7",
 ]
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/soro_backend"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers --strict-config"

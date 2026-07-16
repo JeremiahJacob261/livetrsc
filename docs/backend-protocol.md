@@ -1,6 +1,6 @@
 # Backend WebSocket protocol
 
-The frontend opens the URL supplied through `VITE_MODAL_WS_URL`. The production URL must use `wss://`. One socket represents one live session.
+The frontend uses the origin supplied through `VITE_MODAL_API_URL`. It first posts its UUID to `/v1/sessions`, then opens the short-lived `wss://` URL returned by the backend. The legacy `VITE_MODAL_WS_URL` setting remains accepted as an input, but is normalized to the HTTP origin before the session request. One socket represents one live session.
 
 ## Session lifecycle
 
@@ -9,6 +9,7 @@ Immediately after the socket opens, the client sends one JSON start message:
 ```json
 {
   "type": "start",
+  "protocol_version": 1,
   "session_id": "8ecbb05a-bf76-42ae-afdf-f150c095b831",
   "source_lang": "en",
   "target_lang": "yo",
@@ -27,7 +28,10 @@ Client control messages are UTF-8 JSON text:
 { "type": "pause" }
 { "type": "resume" }
 { "type": "stop" }
+{ "type": "ping", "timestamp": 1752672000000 }
 ```
+
+The client sends a ping every 10 seconds so silent sessions remain healthy.
 
 ## Server events
 
@@ -66,4 +70,4 @@ The frontend reconnects with exponential backoff and jitter, up to five attempts
 
 ## Security and deployment
 
-The browser connects directly to Modal, so the endpoint must accept the Vercel application's origin and must not require a secret embedded in the frontend bundle. Use short-lived, backend-issued tokens if authentication is added later. Configure TLS and return human-readable error messages without exposing internal stack traces.
+The browser connects directly to Modal, so both the token endpoint and WebSocket endpoint must accept the Vercel application's exact origin. Session tokens are issued by the backend, kept only in memory, and never embedded in the frontend bundle. Configure TLS and return human-readable error messages without exposing internal stack traces.

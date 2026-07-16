@@ -1,7 +1,7 @@
 export const APP_CONFIG = {
   productName: 'Sọ̀rọ̀ Live',
   subtitle: 'Live English ↔ Yorùbá transcription',
-  websocketUrl: import.meta.env.VITE_MODAL_WS_URL ?? '',
+  backendUrl: import.meta.env.VITE_MODAL_API_URL ?? import.meta.env.VITE_MODAL_WS_URL ?? '',
   useMockBackend: import.meta.env.VITE_USE_MOCK_BACKEND === 'true',
   targetSampleRate: 16_000,
   audioFrameMs: 20,
